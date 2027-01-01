@@ -1,10 +1,33 @@
 # thilia.pt, Atelier Thilia
 
-Landing page da Thilia, Arte e Projetos Botânicos (Matosinhos). Site estático feito com Astro e GSAP, em português de Portugal (`/`) e inglês (`/en/`). Servido em https://thilia.pt via **S3 + CloudFront**.
+Site do Atelier Thilia, Arte e Projetos Botânicos, em Matosinhos: **https://thilia.pt**
+
+Apresenta o trabalho do atelier a quem procura terrários, kokedamas, biojoias com flores reais, jardins verticais ou plantas preservadas, e a quem já tem uma biojoia e quer saber cuidar dela. A ação principal é **falar com o atelier pelo WhatsApp**. O site também leva ao Instagram e ao endereço no mapa.
+
+É uma página única, em português de Portugal (`/`) e em inglês (`/en/`). O que já foi feito está no [CHANGELOG.md](CHANGELOG.md).
+
+## Pendente
+
+### Do atelier
+- [ ] Logo em SVG ou PNG transparente
+- [ ] Fotos originais, sem texto por cima (tamanhos em [Imagens provisórias](#imagens-provisórias))
+- [ ] Fotos de terrários, kokedamas, jardins verticais e plantas preservadas
+- [ ] Revisão dos textos dos serviços, dos títulos e da página 404
+
+### A testar
+- [ ] Site em um celular físico
+- [ ] Safari e Firefox em produção
+- [ ] Link do mapa até o fim
+- [ ] Prévia do link compartilhado no WhatsApp
+
+### Técnico, por decidir
+- [ ] Redirecionar `www.thilia.pt` para `thilia.pt` (hoje os dois mostram o mesmo conteúdo)
+- [ ] Atualizar as actions do GitHub que usam Node 20, já descontinuado
+- [ ] Ensaiar a reversão, ainda não testada em produção
 
 ## Abrir localmente
 
-Precisa de Node 22 ou mais recente.
+Site estático feito com Astro e GSAP. Precisa de Node 22.23.4 ou mais recente.
 
 ```sh
 npm install
@@ -14,37 +37,37 @@ npm run preview        # http://localhost:4321/
 
 Para editar com atualização automática: `npm run dev`.
 
-Para ver o build como será servido em produção (S3 privado, função do CloudFront e página 404): `npm run producao`, em http://localhost:4400/.
+Para ver o build como é servido em produção (S3 privado, função do CloudFront e página 404): `npm run producao`, em http://localhost:4400/.
 
 ## Publicar
 
-**Automático (GitHub Actions):** todo push na `main` publica. `.github/workflows/deploy.yml` instala, faz o build, corre `npm run verificar` e só depois executa `ferramentas/publicar.mjs`. Autenticação via **OIDC** (role `thilia-pt-deploy`, aceite só a partir da `main`), sem chaves AWS guardadas no GitHub.
+**Automático (GitHub Actions):** todo push na `main` publica. `.github/workflows/deploy.yml` instala, faz o build, roda `npm run verificar` e só depois executa `ferramentas/publicar.mjs`. A autenticação é via **OIDC** (role `thilia-pt-deploy`, aceita só a partir da `main`), sem chaves AWS guardadas no GitHub.
 
-**Manual (fallback):**
+**Manual (alternativa):**
 
 ```powershell
-pwsh -NoProfile -File .\deploy.ps1 -Simular   # mostra o que faria, sem alterar nada
+pwsh -NoProfile -File .\deploy.ps1 -Simular   # mostra o que faria, sem alterar nada na AWS
 pwsh -NoProfile -File .\deploy.ps1
 ```
 
-Os dois caminhos enviam só `dist/`, nunca a raiz do repositório, por esta ordem: recursos, HTML, remoção do que já não existe no build, invalidação do CloudFront.
+Os dois caminhos enviam só `dist/`, nunca a raiz do repositório, nesta ordem: recursos, HTML, remoção do que já não existe no build, invalidação do CloudFront.
 
-| Ficheiros | `Cache-Control` |
+| Arquivos | `Cache-Control` |
 |---|---|
 | `_astro/` (nome com hash) | 1 ano, `immutable` |
 | `favicon.svg`, `og.jpg`, `laminas/`, `robots.txt`, `sitemap.xml` | 1 hora |
 | HTML | o navegador confirma sempre; 5 minutos no CloudFront |
 
-O domínio está em `astro.config.mjs` e gera `canonical`, `hreflang`, `og:url`, `og:image`, `sitemap.xml` e `robots.txt`. Para um build de teste noutro endereço, defina `SITE_URL` e, se for numa subpasta, `BASE_PATH`.
+O domínio está em `astro.config.mjs` e gera `canonical`, `hreflang`, `og:url`, `og:image`, `sitemap.xml` e `robots.txt`. Para um build de teste em outro endereço, defina `SITE_URL` e, se for em uma subpasta, `BASE_PATH`.
 
 Não há cookies, analytics nem formulários.
 
 ## Infraestrutura (AWS, conta `137566891486`, profile `scholion-admin`)
 
-- **S3** (origin privado): `thilia-pt-site` (us-east-1), acesso só via CloudFront (OAC)
-- **CloudFront**: distribuição com IPv6, alternate domains `thilia.pt` + `www.thilia.pt`
-- **ACM** (us-east-1): cert para `thilia.pt` + `www.thilia.pt`, validação DNS
-- **DNS**: Cloudflare (apex + `www` → CloudFront). MX/SPF/DKIM/DMARC do email ficam intactos.
+- **S3** (origem privada): `thilia-pt-site` (us-east-1), acesso só via CloudFront (OAC)
+- **CloudFront**: distribuição com IPv6, domínios `thilia.pt` + `www.thilia.pt`
+- **ACM** (us-east-1): certificado para `thilia.pt` + `www.thilia.pt`, validação por DNS
+- **DNS**: Cloudflare (apex + `www` → CloudFront). Os registros de e-mail (MX, SPF, DKIM e DMARC) são independentes do site.
 
 ### Recursos criados
 
@@ -59,69 +82,71 @@ Não há cookies, analytics nem formulários.
 
 ### Rotas e página 404
 
-O S3 privado não resolve pastas e responde 403 a ficheiros que não existem. Por isso:
+O S3 privado não resolve pastas e responde 403 a arquivos que não existem. Por isso:
 
 - a função `infra/cloudfront/thilia-pt-rota.js` reescreve `/en/` e `/en` para `/en/index.html`;
 - a distribuição responde aos erros 403 e 404 com `/404.html` e código 404.
 
-O deploy do site não mexe nisto. Depois de editar a função, corra `npm run verificar` e aplique à mão:
+As duas coisas já estão em produção, e o deploy do site não mexe nelas. Depois de editar a função, rode `npm run verificar` e aplique à mão:
 
 ```sh
 node infra/cloudfront/aplicar.mjs --executar    # cria ou atualiza, testa, publica e associa a função
-node infra/cloudfront/reverter.mjs --executar   # desassocia a função e repõe /index.html com código 200 nos erros
+node infra/cloudfront/reverter.mjs --executar   # desassocia a função e volta a responder aos erros com /index.html e código 200
 ```
 
-Ambos guardam uma cópia da configuração anterior na pasta temporária e recusam-se a correr se a distribuição tiver sido alterada por outra via.
+Com a função desassociada, `/en/` abre a página em português.
+
+Quando alteram a distribuição, os scripts guardam antes uma cópia da configuração na pasta temporária. Eles se recusam a continuar se a função associada ou as páginas de erro não estiverem em um estado conhecido.
 
 ## Onde mexer
 
 | O quê | Onde |
 |---|---|
-| Página 404 | `src/pages/404.astro` |
 | Textos | `src/textos/pt.ts` e `src/textos/en.ts` |
-| Contactos e mapa | `src/textos/contactos.ts` |
+| Página 404 | `src/pages/404.astro` |
+| Contatos e mapa | `src/textos/contactos.ts` |
 | Imagens provisórias | `src/assets/provisorio/` |
 | Estrutura da página | `src/components/Pagina.astro` |
 | Estilos | `src/styles/` (`base`, `seccoes`, `movimento`) |
 | Movimento | `src/scripts/movimento.ts` e `src/scripts/rasgao.ts` |
-| Ilustrações | `src/botanica/laminas.ts` (desenhadas por código no build) |
+| Ilustrações dos serviços | `src/botanica/laminas.ts` (desenhadas por código no build) |
 
 ## Imagens provisórias
 
-Todas são recortes do material da marca (`referencias/`, guardado fora deste repositório por ele ser público), sem ampliação nem retoque. Para trocar, substitua o ficheiro com o mesmo nome (ou altere `src/assets/provisorio/index.ts`) e refaça o build. Os textos alternativos estão nos ficheiros de textos.
+Todas são recortes do material da marca (`referencias/`, guardado fora deste repositório porque ele é público), sem ampliação nem retoque. Para trocar, substitua o arquivo com o mesmo nome (ou altere `src/assets/provisorio/index.ts`) e refaça o build. Os textos alternativos estão nos arquivos de textos.
 
-| Ficheiro | Tamanho | Deve ser substituído por |
+| Arquivo | Tamanho | Deve ser substituído por |
 |---|---|---|
-| `abertura-retrato.png` | 770 × 913 | Foto original da pessoa com colar e brinco, na vertical, com 1600 px ou mais de largura. A proporção 770:913 mantém o rasgão alinhado |
-| `biojoia-hortensia.png` | 354 × 408 | Foto original do pendente de hortênsia, 1100 px ou mais |
-| `biojoia-amor-perfeito.png` | 360 × 445 | Foto original de pormenor do colar e do brinco, 1100 px ou mais |
+| `abertura-retrato.png` | 770 × 913 | Foto original da pessoa com colar e brinco, na vertical, com 1600 px ou mais de largura. A proporção 770:913 mantém o rasgo alinhado |
+| `biojoia-hortensia.png` | 354 × 408 | Foto original do pingente de hortênsia, 1100 px ou mais |
+| `biojoia-amor-perfeito.png` | 360 × 445 | Foto original de detalhe do colar e do brinco, 1100 px ou mais |
 | `flor-seca.png` | 222 × 216 | Flor seca fotografada sobre fundo liso e recortada, com transparência |
 | `ramo-folhas.png` | 240 × 513 | Ramo e folhas recortados, com transparência |
 | `musgo.png` | 350 × 377 | Musgo recortado, com transparência |
-| `src/botanica/logo.json` | vetor | Logótipo original em SVG. O atual foi vetorizado a partir do cartão de visita |
-| `public/og.jpg` | 1200 × 630 | Imagem de partilha, refeita com as fotos finais |
+| `src/botanica/logo.json` | vetor | Logo original em SVG. O atual foi vetorizado a partir do cartão de visita |
+| `public/og.jpg` | 1200 × 630 | Imagem de compartilhamento, refeita com as fotos finais |
 
-Ao trocar as fotos, aumente também `widths` na respetiva `<Image>` de `Pagina.astro`, para o build gerar versões maiores.
+Ao trocar as fotos, aumente também `widths` na respectiva `<Image>` de `Pagina.astro`, para o build gerar versões maiores.
 
 Terrários, kokedamas, jardins verticais e plantas preservadas usam ilustração própria porque ainda não há fotos desses trabalhos.
 
-`npm run imagens` volta a gerar os recortes, o logótipo, as texturas e a imagem de partilha a partir de `referencias/`, **por cima** dos ficheiros existentes. Precisa dessa pasta na raiz do projeto e de Python com `pillow`, `numpy` e `opencv-python`. Não o corra depois de colocar as fotos finais.
+`npm run imagens` gera de novo os recortes, o logo, as texturas e a imagem de compartilhamento a partir de `referencias/`, **por cima** dos arquivos existentes. Precisa dessa pasta na raiz do projeto e de Python com `pillow`, `numpy` e `opencv-python`. Não rode depois de colocar as fotos finais.
 
 ## Movimento
 
 O fio condutor é a natureza colhida, prensada e guardada.
 
-1. **Abertura:** o papel solta-se do retrato, o logótipo é carimbado, a flor seca cai e é prensada, o ramo desenha-se.
-2. **Rasgão:** a folha com a frase rasga-se da esquerda para a direita com o scroll e mostra os fetos.
-3. **Lâminas:** cada folha pousa e a planta cresce, traço a traço. A kokedama balança com a velocidade do scroll.
+1. **Abertura:** o papel se solta do retrato, o logo é carimbado, a flor seca cai e é prensada, o ramo se desenha.
+2. **Rasgo:** a folha com a frase se rasga da esquerda para a direita com a rolagem e mostra as samambaias.
+3. **Lâminas:** cada folha pousa e a planta cresce, traço a traço. A kokedama balança com a velocidade da rolagem.
 4. **Hortênsia:** abre pétala a pétala e, já aberta, fica presa a uma corrente.
-5. **Guia e fecho:** uma haste liga os cinco cuidados, cada ícone tem o seu gesto, e os fetos levantam-se no fim.
+5. **Guia e encerramento:** uma haste liga os cinco cuidados, cada ícone tem o seu gesto, e as samambaias se erguem no fim.
 
 Com `prefers-reduced-motion`, sem JavaScript, ou se o script falhar, a página aparece completa e parada.
 
 ## Verificar
 
-`npm run verificar` confirma rotas, endereços absolutos e recursos de `dist/`. Os comandos abaixo são para o aspeto e o movimento.
+`npm run verificar` confere rotas, endereços absolutos e recursos de `dist/`. Os comandos abaixo são para a aparência e o movimento.
 
 ```sh
 npx playwright install chromium
@@ -130,7 +155,7 @@ node ferramentas/extras.mjs           # larguras, teclado, falha do script, cont
 node ferramentas/gravacao.mjs desktop # vídeo (precisa de ffmpeg); também: telemovel
 ```
 
-A pasta `capturas/` não vai para o git (cerca de 45 MB); volta a ser criada com os comandos acima.
+A pasta `capturas/` não vai para o git (cerca de 45 MB); os comandos acima criam de novo.
 
 ## Licenças
 
