@@ -41,7 +41,7 @@ Para ver o build como é servido em produção (S3 privado, função do CloudFro
 
 ## Publicar
 
-**Automático (GitHub Actions):** todo push na `main` publica. `.github/workflows/deploy.yml` instala, faz o build, roda `npm run verificar` e só depois executa `ferramentas/publicar.mjs`. A autenticação é via **OIDC** (role `thilia-pt-deploy`, aceita só a partir da `main`), sem chaves AWS guardadas no GitHub.
+**Automático (GitHub Actions):** todo push na `main` publica. `.github/workflows/deploy.yml` instala, faz o build, roda `npm run verificar` e só depois executa `ferramentas/publicar.mjs`. A autenticação é via **OIDC** (uma role aceita só a partir da `main`), sem chaves AWS guardadas no GitHub.
 
 **Manual (alternativa):**
 
@@ -62,23 +62,15 @@ O domínio está em `astro.config.mjs` e gera `canonical`, `hreflang`, `og:url`,
 
 Não há cookies, analytics nem formulários.
 
-## Infraestrutura (AWS, conta `137566891486`, profile `scholion-admin`)
+## Infraestrutura (AWS)
 
-- **S3** (origem privada): `thilia-pt-site` (us-east-1), acesso só via CloudFront (OAC)
-- **CloudFront**: distribuição com IPv6, domínios `thilia.pt` + `www.thilia.pt`
-- **ACM** (us-east-1): certificado para `thilia.pt` + `www.thilia.pt`, validação por DNS
-- **DNS**: Cloudflare (apex + `www` → CloudFront). Os registros de e-mail (MX, SPF, DKIM e DMARC) são independentes do site.
+- **S3**: guarda os arquivos do site. É privado, e só o CloudFront consegue ler (OAC)
+- **CloudFront**: entrega o site em `thilia.pt` e `www.thilia.pt`, com IPv6 e HTTPS
+- **Certificado** (ACM): cobre os dois domínios, com validação por DNS
+- **DNS**: no Cloudflare, aponta os dois domínios para o CloudFront. Os registros de e-mail (MX, SPF, DKIM e DMARC) são independentes do site
+- **Deploy**: o GitHub Actions entra na AWS por OIDC, com uma role limitada a publicar este site
 
-### Recursos criados
-
-| Recurso | Identificador |
-|---|---|
-| S3 bucket | `thilia-pt-site` (us-east-1) |
-| CloudFront | `E3AMLJLZ9BXUQR` — `d10yz1d94teezw.cloudfront.net` |
-| OAC | `E16DXGX13MZGTT` |
-| ACM cert | `arn:aws:acm:us-east-1:137566891486:certificate/e7647bc3-24d1-4a73-a90d-ba1291d8919c` |
-| CloudFront Function | `thilia-pt-rota` (viewer-request) |
-| Role do deploy (OIDC) | `thilia-pt-deploy` |
+Os identificadores usados na publicação estão na configuração do deploy (`.github/workflows/deploy.yml`, `deploy.ps1`, `ferramentas/publicar.mjs` e `infra/cloudfront/`).
 
 ### Rotas e página 404
 
