@@ -1,0 +1,161 @@
+/* ---------- topo ---------- */
+.topo{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px 34px 0 calc(var(--margem) + 150px);pointer-events:none}
+.topo nav{display:flex;gap:clamp(16px,2vw,30px);pointer-events:auto}
+.topo a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.topo a:hover{background-size:100% 1px}
+.lingua{color:var(--creme);gap:0!important;background:#23261acc;border-radius:3px;overflow:hidden}
+.lingua>*{padding:7px 13px!important;font:400 1rem/1.3 var(--nome)}
+.lingua [aria-current]{background:var(--papel);color:var(--verde)}
+/* ---------- 1. abertura ---------- */
+.abertura{position:relative;height:clamp(680px,100svh,913px);overflow:clip}
+.retrato{--m:var(--m1);--mf:var(--mf1);position:absolute;right:0;top:0;height:100%;aspect-ratio:770/913}
+.retrato>.fibra{-webkit-mask-image:var(--mf);mask-image:var(--mf)}
+.janela{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%}
+.foto{width:100%;height:100%;object-fit:cover;transform-origin:62% 40%}
+.sombra-papel{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0d0c05;stroke-width:30;filter:blur(11px);opacity:.6}
+.capa{display:none;position:absolute;inset:0}
+.capa .fibra{-webkit-mask-image:var(--mf);mask-image:var(--mf)}.capa .papel{-webkit-mask-image:var(--m);mask-image:var(--m)}
+.ab-ramos{position:absolute;left:0;top:0;width:240px}
+.ab-musgo{position:absolute;left:0;bottom:-2px;width:350px}
+.ramo-desenhado{position:absolute;bottom:-20px;right:calc(min(100svh,913px)*.843 - 190px);height:58%;overflow:visible;pointer-events:none}
+.ab-texto{position:absolute;z-index:3;left:calc(var(--margem) + 150px);top:0;bottom:0;width:min(430px,34vw);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:34px}
+.marca{width:min(400px,31vw);margin-left:-8px}
+.marca p{text-align:right;font-size:1.22rem;margin-top:-12px;padding-right:6%}
+.abertura h1{font-size:clamp(2.6rem,4.5vw,4.3rem);margin:clamp(28px,5.5svh,58px) 0 18px}
+.abertura h1 span{display:block;white-space:nowrap}
+.intro{max-width:18.500em;margin-bottom:30px}
+.assenta{position:absolute;pointer-events:none}
+.assenta>.chao{position:absolute;inset:8%;border-radius:46%;background:#3a220f;filter:blur(9px);opacity:.42;transform:translate(6px,9px)}
+.assenta>img,.assenta>svg{position:relative;width:100%;height:auto}
+.abertura .flor-seca{width:196px;top:2.200%;right:calc(min(100svh,913px)*.843*.79);z-index:2}
+.solta{width:36px;z-index:2}.solta>.chao{filter:blur(4px);inset:16%;transform:translate(3px,5px)}
+.s0{left:46%;bottom:5%;rotate:64deg}.s1{left:35%;top:12%;rotate:-38deg;width:30px}.s2{left:28%;bottom:4.500%;rotate:-104deg;width:28px}.s3{left:calc(var(--margem) + 66px);top:64%;rotate:24deg;width:32px}
+/* ---------- rasgão e título dos serviços ---------- */
+.rasgar{position:relative;background:var(--floresta) var(--tex-floresta);background-size:768px;color:var(--creme)}
+.rasgar .ancora{position:absolute;top:0}
+.palco{position:relative}
+.palco canvas{display:none}
+.folha-inteira{overflow-x:clip;position:relative;background:var(--papel) var(--tex-papel);background-size:768px;color:var(--verde);padding:9vh var(--margem) 10vh;text-align:center}
+.folha-inteira .rasgo-orla{top:100%;margin-top:-34px}
+.palco{display:flex;flex-direction:column}.folha-inteira{order:-1}
+.frase{font:400 clamp(2.9rem,7.4vw,7.2rem)/1.08 var(--titulo);letter-spacing:-.015em;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.3em;position:relative}
+.especime{position:absolute;left:50%;top:50%;width:min(1500px,118vw);translate:-50% -50%;opacity:.45}
+.palco-titulo{position:relative;z-index:1;text-align:center;padding:18vh var(--margem) 24vh}
+.palco-titulo p{font-size:1.4rem;margin-top:16px}
+.clareira{position:absolute;inset:auto 0 0;height:100%;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
+.clareira img{position:absolute;left:-6%;bottom:0;width:112%;max-width:none;min-width:1000px}
+.clareira .c-longe{filter:brightness(.44);bottom:3%}.clareira .c-meio{filter:brightness(.72);bottom:-1%}.clareira .c-perto{bottom:-3%}
+/* ---------- 2. lâminas ---------- */
+.laminas{overflow-x:clip;display:grid;grid-template-columns:repeat(12,1fr);column-gap:28px;row-gap:clamp(56px,8vw,120px);padding:60px max(var(--margem),calc(50vw - 680px)) 210px;align-items:start}
+.lamina-corpo{position:relative;padding:44px 40px 38px;color:var(--verde);display:flex;flex-direction:column}
+.sombra{background:#0b0c06;filter:blur(16px);opacity:.6;transform:translate(8px,16px);-webkit-mask:none;mask:none;inset:10px}
+.lamina .desenho{position:relative;width:100%;height:auto;overflow:visible}
+.etiqueta{position:relative;margin-top:26px}
+.etiqueta h3{font-size:clamp(1.8rem,2.4vw,2.35rem)}
+.etiqueta p{margin-top:6px;max-width:22em}
+.l-terrarios{grid-column:1/span 5}.l-kokedamas{grid-column:7/span 5;margin-top:150px}
+.l-biojoias{grid-column:2/span 4;margin-top:-40px}.l-jardins{grid-column:6/span 7;margin-top:90px}.l-preservadas{grid-column:4/span 5}
+.l-kokedamas .lamina-corpo{padding-top:0}.l-kokedamas .desenho{width:84%;margin:0 auto;transform-origin:50% 0}
+.l-jardins .lamina-corpo{padding:48px 48px 40px}
+/* ---------- 3. biojoias ---------- */
+.biojoias{position:relative;background:var(--papel) var(--tex-papel);background-size:768px}
+.flor-palco{position:relative;height:clamp(640px,100svh,1000px);--f:min(74svh,54vw,700px);overflow:clip;overflow-clip-margin:0px}
+.flor{position:absolute;left:50%;top:56%;width:0;height:0}
+.flor .petala{position:absolute;left:calc(var(--f)*-.17);bottom:0;width:calc(var(--f)*.34);transform-origin:50% 97.500%;transform:translateY(2.500%) rotate(var(--r)) scale(var(--e))}
+.petala svg{width:100%;height:auto;overflow:visible}
+.flor-sombra{position:absolute;width:calc(var(--f)*.8);height:calc(var(--f)*.8);left:calc(var(--f)*-.37);top:calc(var(--f)*-.35);border-radius:50%;background:radial-gradient(#4b3a4a88,#4b3a4a44 45%,#4b3a4a00 70%)}
+.miolo{position:absolute;width:calc(var(--f)*.15);left:calc(var(--f)*-.075);top:calc(var(--f)*-.075);stroke:#27306f;stroke-width:1.2;fill:#1f2660}
+.corrente{position:absolute;width:var(--f);left:calc(var(--f)*-.5);top:calc(var(--f)*-1.42);overflow:visible;fill:none;stroke:#a67a2c;stroke-width:2.200}
+.engaste{fill:#d9b160;stroke:#7a5a1c;stroke-width:1.500}.argola{stroke-width:3.500}
+.flor-palco h2{position:absolute;inset:0;font-size:clamp(2.9rem,7vw,6.800rem);pointer-events:none}
+.flor-palco h2 span{position:absolute;white-space:nowrap}
+.flor-palco h2 span:first-child{left:var(--margem);top:15%}.flor-palco h2 span:last-child{right:var(--margem);bottom:9%}
+.flor-palco .manuscrito{position:absolute;right:var(--margem);top:34%;max-width:9.500em;color:var(--oliva)}
+.pecas{display:grid;grid-template-columns:354px minmax(260px,24em) 360px;justify-content:space-between;align-items:center;max-width:1320px;margin:auto;padding:70px var(--margem) 190px}
+.peca-foto{position:relative}.peca-foto img{position:relative;-webkit-mask:var(--papel-m) 0 0/100% 100%;mask:var(--papel-m) 0 0/100% 100%;width:100%}
+.peca-foto .sombra{opacity:.42;filter:blur(12px);transform:translate(5px,12px);background:#3a220f}
+.p1{rotate:-1.600deg}.p2{rotate:1.400deg;margin-top:120px}
+figcaption{margin-top:14px;font-style:normal;color:var(--oliva);font-size:1.05rem}
+.pecas-texto{padding:0 34px}.pecas-texto p{font-size:1.18em;margin-bottom:30px}
+/* ---------- 4. cuidados ---------- */
+.cuidados{overflow-x:clip;position:relative;display:grid;grid-template-columns:minmax(0,820px) minmax(220px,440px);justify-content:center;gap:clamp(30px,5vw,90px);padding:150px var(--margem) 230px}
+.guia{position:relative;color:var(--verde);rotate:-.4deg}
+.guia-texto{position:relative;padding:clamp(48px,6vw,86px) clamp(26px,5.500vw,84px)}
+.guia h2{font-size:clamp(2.3rem,4vw,3.700rem)}
+.guia-texto>p{margin:20px 0 44px;max-width:32em}
+.guia li{position:relative;display:grid;grid-template-columns:90px 1fr;gap:clamp(16px,2.500vw,34px);padding-bottom:46px}
+.caule{position:absolute;inset:44px auto 0 -14px;width:118px;padding-left:14px;overflow:hidden}
+.guia li:last-child{padding-bottom:0}.guia li:last-child .caule{display:none}
+.haste{overflow:visible}
+.selo{position:relative;width:90px;height:90px;border-radius:50%;background:var(--verde);display:grid;place-items:center;margin-top:-2px}
+.icone{width:68px;fill:none;stroke:var(--creme);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.guia h3{padding-top:10px;margin-bottom:4px}.guia li p{max-width:29em}
+.guia-lado{position:sticky;top:0;height:min(100svh,940px);align-self:start;display:flex;flex-direction:column;justify-content:flex-end}
+.guia-lado .manuscrito{position:relative;z-index:1;padding-top:96px;color:#efdcb8}
+.ouro{flex:1;min-height:0;width:100%;overflow:visible}
+/* ---------- 5. visita ---------- */
+.visita{position:relative;background:var(--papel) var(--tex-papel);background-size:768px}
+.visita-texto{position:relative;z-index:2;padding:110px var(--margem) clamp(280px,31vw,500px);max-width:1440px;margin:auto}
+.visita h2{font-size:clamp(1.700rem,2.500vw,2.300rem);margin-bottom:22px}
+.morada{font:400 clamp(2.500rem,5.500vw,5.100rem)/1.12 var(--titulo);letter-spacing:-.015em}
+.mapa{display:inline-block;margin:20px 0 46px;font-size:1.25rem}
+.visita ul{display:flex;flex-wrap:wrap;gap:22px 64px;margin-bottom:42px}
+.visita li span:first-child{display:block;color:var(--oliva)}
+.visita li a{font:400 1.750rem/1.3 var(--texto);text-decoration-color:var(--azul)}
+.visita-flor{width:200px;right:calc(var(--margem) + 40px);top:270px;rotate:18deg}
+.planos{position:absolute;inset:auto 0 -1px;height:clamp(260px,36vw,640px);overflow:hidden;pointer-events:none}
+.planos img{position:absolute;bottom:0;left:-5%;width:110%;max-width:none;min-width:900px}
+.rodape{position:relative;z-index:3;background:var(--floresta);color:var(--creme);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:36px var(--margem) 44px}
+.rodape .logo{width:190px;fill:var(--creme)}.rodape .manuscrito{font-size:1.35rem}
+.flutua{position:fixed;z-index:30;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 0 0 2px var(--papel),0 8px 20px -6px #000a;transition:opacity .3s,transform .3s var(--pousa),visibility .3s}
+.flutua[hidden]{display:none}.flutua.fora{opacity:0;visibility:hidden;transform:translateY(20px)}
+.flutua svg{width:32px;fill:none;stroke:var(--creme);stroke-width:1.700;stroke-linejoin:round}.flutua .tel{fill:var(--creme);stroke:none}
+
+/* ---------- ecrãs largos ---------- */
+@media (min-width:1600px){
+  .topo{padding-left:19vw}.ab-texto{left:19vw;width:560px}.marca{width:500px}.marca p{font-size:1.45rem}
+  .abertura h1{font-size:5.600rem}.intro{font-size:1.45rem}
+}
+/* ---------- ecrãs médios ---------- */
+@media (max-width:1180px){
+  .topo{padding-left:calc(var(--margem) + 60px)}.ab-texto{left:calc(var(--margem) + 60px);width:31vw}.marca{width:30vw}
+  .marca p{font-size:1.05rem;margin-top:-6px}.intro{max-width:none}
+  .retrato{--m:var(--m2);--mf:var(--mf2);height:auto;width:56vw}.abertura{height:clamp(600px,72vw,850px)}
+  .abertura .flor-seca{width:112px;top:86px;right:48vw}.ramo-desenhado{display:none}
+  .ab-ramos{width:150px}.ab-musgo{width:220px}.s1,.s3{display:none}
+  .pecas{grid-template-columns:1fr 1fr;gap:60px 40px;justify-items:center}.pecas-texto{grid-column:1/-1;grid-row:1;max-width:34em;padding:0;justify-self:start}
+  .cuidados{grid-template-columns:minmax(0,1fr) 200px}
+}
+@media (max-width:900px){
+  .topo{padding-left:calc(var(--margem) + 34px)}.ab-texto{left:calc(var(--margem) + 34px);width:33vw}.ab-ramos{width:110px}.ab-musgo{width:170px}
+  .cuidados{display:block;padding-inline:40px}.guia-lado{position:relative;height:620px;max-width:460px;margin:auto}
+}
+/* ---------- telemóvel ---------- */
+@media (max-width:700px){
+  .topo{padding:16px 16px 0;justify-content:flex-end}.topo nav:not(.lingua){display:none}
+  .lingua>*{padding:11px 15px!important}
+  .abertura{height:auto;display:flow-root;padding-bottom:104px}
+  .retrato{position:relative;width:min(89%,560px);margin:112px 0 0 auto;height:auto}
+  .ab-ramos{width:128px;top:-6px;left:-22px}.ab-musgo{width:168px}
+  .ab-texto{position:static;width:auto;isolation:auto;padding:0 24px;display:block}
+  .marca{position:absolute;top:18px;left:62px;width:min(200px,50vw);margin:0}.marca p{font-size:.98rem;margin-top:-5px;padding:0}
+  .abertura h1{font-size:clamp(2.700rem,13vw,4.200rem);margin:6px 0 12px;position:relative;z-index:3}
+  .intro{margin-bottom:22px;position:relative;z-index:3;max-width:none}.ab-texto .botao{display:block;text-align:center;position:relative;z-index:3}
+  .abertura .flor-seca{width:104px;top:112px;right:auto;left:20px}
+  .ramo-desenhado{display:none}
+  .s0{left:78%;bottom:20px}.s1{display:none}.s2{left:60%;bottom:26px}.s3{display:none}
+  .frase{flex-direction:column}.especime{width:210vw}
+  .laminas{display:block;padding:20px 22px 150px}.lamina{margin:0 0 54px!important}
+  .lamina-corpo{padding:34px 28px 32px}.l-kokedamas,.l-biojoias{width:88%}.l-kokedamas{margin-left:auto!important}
+  .l-jardins{margin-inline:-8px!important}.l-jardins .lamina-corpo{padding:34px 26px}
+  .flor-palco{--f:min(100vw,66svh);height:max(100svh,600px)}
+  .flor{top:52%}.flor-palco h2{font-size:min(10.200vw,4rem)}
+  .flor-palco h2 span:first-child{left:24px;top:8%;white-space:normal;width:min-content}.flor-palco h2 span:last-child{right:24px;bottom:15%;white-space:normal;text-align:right;max-width:7em}
+  .flor-palco .manuscrito{left:24px;right:90px;max-width:none;top:auto;bottom:4%;font-size:1.100rem}
+  .pecas{display:block;padding:40px 24px 130px}.pecas-texto{margin:44px 0 48px}.peca{width:min(82%,354px)}.p2{margin:52px 0 0 auto}
+  .cuidados{padding:110px 12px 150px}
+  .guia-texto{padding:52px 26px}.guia li{grid-template-columns:64px 1fr}.selo{width:64px;height:64px}.icone{width:50px}.caule{left:-27px;top:30px}.guia h3{font-size:1.450rem;padding-top:4px}
+  .guia-lado{position:relative;height:560px;padding:0 24px}.guia-lado .manuscrito{padding-top:50px}
+  .visita-texto{padding:70px 24px 290px}.visita-flor{width:118px;right:14px;top:-10px}.morada{font-size:min(9.800vw,4rem)}
+  .rodape{padding:26px 24px 96px}
+}

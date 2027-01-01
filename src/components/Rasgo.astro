@@ -1,0 +1,10 @@
+---
+/* Orla de papel rasgado que cobre a secção vizinha. */
+import { faixa } from '../botanica/traco';
+interface Props { lado?: 'cima' | 'baixo'; semente?: number }
+const { lado = 'cima', semente = 1 } = Astro.props;
+const fibra = faixa(semente, 64, lado, 0), papel = faixa(semente, 64, lado, 6);
+---
+<div class={`rasgo-orla ${lado}`} aria-hidden="true">
+  <i class="fibra" style={`--m:${fibra}`}></i><i class="corpo" style={`--m:${papel}`}></i>
+</div>

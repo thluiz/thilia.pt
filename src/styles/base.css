@@ -1,0 +1,41 @@
+:root{
+  --papel:#F2D8BC; --papel-claro:#FBEEDA; --floresta:#23261a; --verde:#2A2916; --oliva:#4A4313; --azul:#888EB6; --azul-escuro:#474d80; --creme:#F6E6CF;
+  --titulo:'Prata',Didot,'Bodoni MT',serif; --nome:'Gloock','Prata',serif; --texto:'Sorts Mill Goudy','Goudy Old Style',Garamond,serif; --mao:'Nothing You Could Do','Segoe Script',cursive;
+  --tex-papel:url('../assets/textura/papel.webp'); --tex-floresta:url('../assets/textura/floresta.webp');
+  --margem:clamp(24px,6.5vw,120px); --pousa:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--papel)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;color:var(--verde);font:400 clamp(1.12rem,.35vw + 1.02rem,1.3rem)/1.5 var(--texto);background:var(--papel) var(--tex-papel);background-size:768px;overflow-x:clip}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none} address{font-style:normal}
+img,svg{display:block} img{max-width:100%;height:auto}
+h1,h2{font:400 1rem/1.06 var(--titulo);letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.2vw,5rem)}
+h3{font:400 1.65rem/1.15 var(--nome)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--azul-escuro);outline-offset:4px;border-radius:2px}
+.floresta :focus-visible,.rodape :focus-visible{outline-color:#c3c8ea}
+main:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:16px;top:-80px;z-index:50;background:var(--verde);color:var(--creme);padding:12px 18px}
+.saltar:focus{top:12px}
+.manuscrito{font:400 clamp(1.25rem,1.7vw,1.7rem)/1.5 var(--mao)}
+.floresta{background:var(--floresta) var(--tex-floresta);background-size:768px;color:var(--creme)}
+.botao{display:inline-block;background:var(--verde);color:var(--creme);text-decoration:none;font:400 1.15rem/1 var(--nome);letter-spacing:.01em;padding:1.1em 1.6em 1.15em;border-radius:2px 7px 3px 6px/6px 3px 7px 2px;transition:background .25s,transform .25s var(--pousa),box-shadow .25s;box-shadow:0 1px 1px #2a291655}
+.botao:hover{background:var(--oliva);transform:translateY(-2px);box-shadow:0 8px 14px -6px #2a291688}
+.botao:active{transform:none;box-shadow:none}
+.logo{width:100%;height:auto;fill:#1f1e10;overflow:visible}
+/* traços */
+.t{stroke-linecap:round;stroke-linejoin:round}
+.t:not(.f){fill:none}
+/* camadas de papel com máscara */
+.fibra,.papel,.sombra{position:absolute;inset:0;display:block}
+.fibra{background:#fff4e2;-webkit-mask:var(--fibra) 0 0/100% 100%;mask:var(--fibra) 0 0/100% 100%}
+.papel{background:var(--papel) var(--tex-papel);background-size:768px;-webkit-mask:var(--papel-m) 0 0/100% 100%;mask:var(--papel-m) 0 0/100% 100%}
+.rasgo-orla{position:absolute;left:0;right:0;height:64px;pointer-events:none;z-index:2;filter:drop-shadow(0 0 7px #0d0e0799)}
+.rasgo-orla.cima{bottom:100%;margin-bottom:-4px;clip-path:inset(-40px 0 2px)}.rasgo-orla.baixo{top:-4px;clip-path:inset(2px 0 -40px)}
+.rasgo-orla i{position:absolute;inset:0;-webkit-mask:var(--m) 0 0/2000px 100% repeat-x;mask:var(--m) 0 0/2000px 100% repeat-x}
+.rasgo-orla .fibra{background:#fff4e2}.rasgo-orla .corpo{background:var(--papel) var(--tex-papel);background-size:768px}

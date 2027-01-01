@@ -1,0 +1,15 @@
+---
+import { laminas } from '../botanica/laminas';
+import { folhaRasgada } from '../botanica/traco';
+interface Props { chave: keyof typeof laminas; nome: string; texto: string; semente: number; w: number; h: number }
+const { chave, nome, texto, semente, w, h } = Astro.props;
+const [, , vw, vh] = laminas[chave].vb.split(' ').map(Number);
+const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<article class={`lamina l-${chave}`} data-lamina style={`--fibra:${folhaRasgada(semente, w, h, 5, 0)};--papel-m:${folhaRasgada(semente, w, h, 5, 4)}`}>
+  <div class="lamina-corpo">
+    <i class="sombra" aria-hidden="true"></i><i class="fibra" aria-hidden="true"></i><i class="papel" aria-hidden="true"></i>
+    <img class="desenho" src={`${raiz}laminas/${chave}.svg`} alt="" width={vw} height={vh} loading="lazy" />
+    <div class="etiqueta"><h3>{nome}</h3><p>{texto}</p></div>
+  </div>
+</article>

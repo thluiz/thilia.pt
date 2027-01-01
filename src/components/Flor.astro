@@ -1,0 +1,28 @@
+---
+/* A hortênsia que se abre. Cada pétala é uma camada própria (só transform, na GPU). */
+import { petala, curva, type P } from '../botanica/traco';
+const cores = [
+  { base: '#5a68b4', meio: '#a9b0de', borda: '#dadff2', veia: '#5c64a4' },
+  { base: '#4353a6', meio: '#8a93d3', borda: '#c6cbec', veia: '#424a92' },
+  { base: '#2f3f94', meio: '#6f7ac8', borda: '#aab2e2', veia: '#333b80' },
+];
+const camadas = [{ q: 7, ini: 0, esc: 1, c: 0 }, { q: 6, ini: 24, esc: .78, c: 1 }, { q: 5, ini: 8, esc: .52, c: 2 }];
+const petalas = camadas.flatMap((k, j) => Array.from({ length: k.q }, (_, i) => ({ r: k.ini + (i * 360) / k.q + Math.sin(i * 5 + j) * 5, e: k.esc * (1 + Math.sin(i * 3.3 + j * 2) * .05), c: k.c, v: i % 2, k: j })));
+const elo = (k: number) => Array.from({ length: 31 }, (_, i) => { const u = i / 30; return [300 + k * (12 + 78 * u ** 1.1), 560 - 560 * u ** .8] as P; });
+const corrente = [elo(-1), elo(1)].map((pts) => pts.slice(0, -1).map(([x, y], i) => { const [a, b] = pts[i + 1], an = Math.atan2(b - y, a - x) * 180 / Math.PI, L = Math.hypot(a - x, b - y) * .6, h = i % 2 ? 2 : 5; return `M${x.toFixed(1)} ${y.toFixed(1)}a${L.toFixed(1)} ${h} ${an.toFixed(0)} 1 0 ${(a - x).toFixed(1)} ${(b - y).toFixed(1)}a${L.toFixed(1)} ${h} ${an.toFixed(0)} 1 0 ${(x - a).toFixed(1)} ${(y - b).toFixed(1)}`; }).join(''));
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  {cores.map((c, i) => [0, 1].map((v) => <symbol id={`pet${i}${v}`} viewBox="0 0 220 320" set:html={petala(`p${i}${v}`, i * 7 + v * 3 + 2, c, i === 2 ? .92 : .98)} />))}
+</svg>
+<div class="flor" aria-hidden="true">
+  <svg class="corrente" viewBox="0 0 600 600">
+    {corrente.map((d) => <path class="elos" d={d} />)}
+    <path class="engaste" d="M288 566L300 556L312 566L308 640H292ZM300 556V640" />
+    <circle class="argola" cx="300" cy="554" r="10" />
+  </svg>
+  <i class="flor-sombra"></i>
+  {petalas.map((p) => <div class={`petala k${p.k}`} style={`--r:${p.r.toFixed(1)}deg;--e:${p.e.toFixed(3)}`}><svg viewBox="0 0 220 320"><use href={`#pet${p.c}${p.v}`} /></svg></div>)}
+  <svg class="miolo" viewBox="-50 -50 100 100">
+    {Array.from({ length: 22 }, (_, i) => { const a = i * 2.4, r = 12 + (i % 4) * 7; return <><path d={`M0 0L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`} /><circle cx={(Math.cos(a) * r).toFixed(1)} cy={(Math.sin(a) * r).toFixed(1)} r="2" /></>; })}
+  </svg>
+</div>

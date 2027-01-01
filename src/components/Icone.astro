@@ -1,0 +1,11 @@
+---
+/* Ícones do guia, redesenhados a partir da peça original. Cada um tem um gesto próprio (ver estilos). */
+const { nome } = Astro.props;
+---
+<svg class={`icone i-${nome}`} viewBox="0 0 80 80" aria-hidden="true">
+  {nome === 'gota' && <><g class="cai"><path d="M40 16C40 16 24 35 24 46a16 16 0 0 0 32 0C56 35 40 16 40 16Z"/><path d="M31 46a9 9 0 0 0 7 9"/></g><path class="corte" pathLength="1" d="M18 62L62 20"/></>}
+  {nome === 'frasco' && <><path d="M25 38a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v20a5 5 0 0 1-5 5H30a5 5 0 0 1-5-5ZM35 32v-6h10v6"/><g class="cai"><path d="M37 26v-6h9M37 20h-7v4"/></g><path class="corte" pathLength="1" d="M16 64L62 22"/></>}
+  {nome === 'sol' && <><circle cx="40" cy="40" r="11"/><g class="raios"><path d="M40 16v7M40 57v7M16 40h7M57 40h7M23 23l5 5M52 52l5 5M57 23l-5 5M28 52l-5 5"/></g></>}
+  {nome === 'caixa' && <><path d="M22 36v18l18 9 18-9V36M40 44v19"/><g class="tampa"><path d="M18 32l22 11 22-11-22-10ZM18 32v5l22 11 22-11v-5"/></g></>}
+  {nome === 'coracao' && <path class="bate" d="M40 60C30 52 19 44 19 33a10.500 10.500 0 0 1 21-3a10.500 10.500 0 0 1 21 3C61 44 50 52 40 60Z"/>}
+</svg>

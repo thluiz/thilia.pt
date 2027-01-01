@@ -1,0 +1,8 @@
+---
+import logo from '../botanica/logo.json';
+const { rotulo = 'Thilia' } = Astro.props;
+---
+<svg class="logo" viewBox={logo.viewBox} role="img" aria-label={rotulo}>
+  <path class="logo-folha" fill-rule="evenodd" d={logo.folha} />
+  <g class="logo-letras"><path fill-rule="evenodd" d={logo.letras} /></g>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "name": "atelier-thilia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "imagens": "python ferramentas/recortes.py && node ferramentas/logo.mjs && node ferramentas/imagens.mjs",
+    "capturas": "node ferramentas/capturas.mjs"
+  },
+  "dependencies": {
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/nothing-you-could-do": "^5.3.1",
+    "@fontsource/prata": "^5.3.1",
+    "@fontsource/sorts-mill-goudy": "^5.3.1",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "1.61",
+    "potrace": "^2.1.8",
+    "sharp": "^0.35.6"
+  }
+}

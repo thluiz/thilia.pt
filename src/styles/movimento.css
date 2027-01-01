@@ -1,0 +1,43 @@
+/* Tudo o que começa escondido vive debaixo de .anim (JS ativo e sem redução de movimento). */
+/* Traços que crescem: a classe .cresceu é posta quando o desenho entra no ecrã. */
+.anim [data-cresce] .t,.anim .lamina .t{stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset 1.1s cubic-bezier(.45,.05,.25,1),fill-opacity .9s;transition-delay:calc(var(--o)*2.2s),calc(var(--o)*2.2s + .55s)}
+.anim [data-cresce] .t.f,.anim .lamina .t.f{fill-opacity:0}
+.anim [data-cresce] .a,.anim .lamina .a{opacity:0;transition:opacity .9s calc(var(--o)*2.2s + .4s)}
+.anim .cresceu .t{stroke-dashoffset:0!important}.anim .cresceu .t.f{fill-opacity:1!important}.anim .cresceu .a{opacity:1!important}
+.anim .pronto .t{stroke-dasharray:none!important;transition:none!important}
+img.desenho{transition:opacity .8s}.anim .lamina:not(.cresceu) img.desenho{opacity:0}
+/* Lâminas: pousam e são prensadas */
+.anim .lamina-corpo{transform:translateY(70px) rotate(var(--gira,4deg)) scale(1.045);transition:transform 1.2s var(--pousa)}
+.anim .lamina .sombra{opacity:.28;transform:translate(26px,60px) scale(1.02);transition:transform 1.2s var(--pousa),opacity 1.2s}
+.anim .lamina.cresceu .lamina-corpo{transform:rotate(var(--fica,0deg))}
+.anim .lamina.cresceu .sombra{opacity:.6;transform:translate(8px,16px)}
+.lamina{--fica:-.8deg}.lamina:nth-child(even){--gira:-4deg;--fica:.9deg}.l-jardins{--fica:-.35deg!important}
+.lamina-corpo{transform:rotate(var(--fica,0deg))}
+/* Abertura: estados antes da coreografia */
+.anim .capa{display:block}
+.anim.aberta .capa{display:none}
+.anim:not(.a-correr):not(.aberta) :is(.logo-folha,.abertura .assenta){opacity:0}
+.anim .retrato{overflow:visible}
+/* Rasgão */
+.anim .rasgar{height:210svh}
+.anim .rasgar .ancora{top:auto;bottom:100svh}
+.anim .palco{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;display:block}
+.anim .folha-inteira{z-index:3;position:absolute;inset:0;padding:0 var(--margem);display:grid;place-items:center}
+.anim .folha-inteira .rasgo-orla{display:none}
+.anim .palco-titulo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-block:0 16vh}
+.anim .rasgar.vivo canvas{display:block;z-index:3;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anim .rasgar.vivo .folha-inteira{visibility:hidden}
+/* Flor */
+.anim .flor-pista{height:230svh}
+.anim .flor-palco{position:sticky;top:0;height:100svh;min-height:560px}
+.anim .petala{will-change:transform}
+/* Ícones do guia: um gesto cada */
+.anim li .selo{transform:scale(.8);transition:transform .7s .1s var(--pousa)}.anim li.cresceu .selo{transform:none}
+.anim .cai{transform:translateY(-16px);opacity:0;transition:transform .7s .3s cubic-bezier(.5,0,.6,1.4),opacity .3s .3s}.anim .cresceu .cai{transform:none;opacity:1}
+.anim .corte{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s 1s ease-out}.anim .cresceu .corte{stroke-dashoffset:0}
+.anim .raios{transform-origin:40px 40px;transform:scale(.4) rotate(-70deg);opacity:0;transition:transform 1.1s .3s var(--pousa),opacity .4s .3s}.anim .cresceu .raios{transform:none;opacity:1}
+.anim .tampa{transform:translate(6px,-15px) rotate(14deg);transform-origin:62px 32px;transition:transform .8s .5s cubic-bezier(.5,0,.3,1.2)}.anim .cresceu .tampa{transform:none}
+.anim .cresceu .bate{transform-origin:40px 42px;animation:bate 1.100s .5s 2}
+@keyframes bate{0%,60%,100%{transform:none}20%{transform:scale(1.18)}38%{transform:scale(.97)}}
+@media (max-width:700px){.anim .rasgar{height:180svh}.anim .flor-pista{height:190svh}}
+@media print{.anim .t{stroke-dashoffset:0!important;fill-opacity:1!important}.anim .a{opacity:1!important}}
