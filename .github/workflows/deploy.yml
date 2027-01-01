@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: deploy-thilia
-  cancel-in-progress: true
+  cancel-in-progress: false   # nunca interromper um envio a meio
 
 jobs:
   deploy:
@@ -19,23 +19,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify build
+        run: npm run verificar
+
+      # So chega aqui com build e verificacao bem-sucedidos.
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::137566891486:role/thilia-pt-deploy
           aws-region: us-east-1
 
-      - name: Sync to S3
-        run: |
-          aws s3 sync . s3://thilia-pt-site \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --exclude "deploy.ps1" \
-            --exclude "README.md" \
-            --delete
-
-      - name: Invalidate CloudFront
-        run: |
-          aws cloudfront create-invalidation \
-            --distribution-id E3AMLJLZ9BXUQR \
-            --paths "/*"
+      - name: Publish dist/ to S3 and invalidate CloudFront
+        run: node ferramentas/publicar.mjs

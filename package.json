@@ -7,6 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "verificar": "node ferramentas/verificar.mjs",
+    "producao": "node ferramentas/producao.mjs",
     "imagens": "python ferramentas/recortes.py && node ferramentas/logo.mjs && node ferramentas/imagens.mjs",
     "capturas": "node ferramentas/capturas.mjs"
   },

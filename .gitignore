@@ -3,3 +3,5 @@ dist/
 .astro/
 .env
 capturas/
+# material de origem da marca: fica fora do repositório, que é público
+referencias/

@@ -1,20 +1,26 @@
 #requires -Version 7
-# Deploy do site thilia.pt para S3 + invalidacao do CloudFront.
-# Uso: pwsh -NoProfile -File .\deploy.ps1
+# Publicacao manual de thilia.pt: instala, faz o build, verifica e so depois envia dist/ para o S3 e invalida o CloudFront.
+# Uso:     pwsh -NoProfile -File .\deploy.ps1
+# Simular: pwsh -NoProfile -File .\deploy.ps1 -Simular    (nao altera nada na AWS)
+param([switch]$Simular)
 
 $ErrorActionPreference = 'Stop'
+$env:AWS_PROFILE = 'scholion-admin'
+# O build de producao usa sempre o dominio definido em astro.config.mjs.
+Remove-Item Env:SITE_URL, Env:BASE_PATH -ErrorAction Ignore
 
-$Aws            = 'C:\Program Files\Amazon\AWSCLIV2\aws.exe'
-$Profile        = 'scholion-admin'
-$Bucket         = 'thilia-pt-site'
-$DistributionId = 'E3AMLJLZ9BXUQR'
-$Root           = $PSScriptRoot
+function Invoke-Step([string]$Name, [scriptblock]$Command) {
+    Write-Host "==> $Name"
+    & $Command
+    if ($LASTEXITCODE -ne 0) { throw "$Name falhou (codigo $LASTEXITCODE). Nenhum passo seguinte foi executado." }
+}
 
-Write-Host "==> Sync para s3://$Bucket"
-& $Aws s3 sync $Root "s3://$Bucket" --profile $Profile `
-    --exclude '.git/*' --exclude 'deploy.ps1' --exclude 'README.md' --delete
-
-Write-Host "==> Invalidando CloudFront ($DistributionId)"
-& $Aws cloudfront create-invalidation --distribution-id $DistributionId --paths '/*' --profile $Profile | Out-Null
-
-Write-Host "OK."
+Push-Location $PSScriptRoot
+try {
+    Invoke-Step 'Instalar' { npm ci }
+    Invoke-Step 'Build' { npm run build }
+    Invoke-Step 'Verificar' { npm run verificar }
+    Invoke-Step 'Publicar' { node ferramentas/publicar.mjs @($Simular ? '--simular' : @()) }
+} finally {
+    Pop-Location
+}
